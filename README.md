@@ -27,13 +27,13 @@ drawdown, below hold-cash). This bot combines both lessons:
   runners near peak reserve. Every sleeve demands many distinct
   buyers, no dominant wallet, and a contained sell ratio; a
   launch guard and creator-sell blacklist keep bundle dumps out.
-- **Earned sizing, depth-scaled** — a 0.5 SOL initial stake,
+- **Earned sizing, depth-scaled** — a 0.6 SOL initial stake,
   then profit-gated pyramid adds as price steps up, with the
   stake target scaled by live reserve depth (0.055 SOL per SOL
   of reserve, capped at 3.2 SOL) and capped per mint at 5% of
   real reserve so exits stay liquid. Conviction is paid for as
   depth confirms it; hope is not.
-- **Graduation-riding exits** — -15% hard stop, a quarter
+- **Graduation-riding exits** — -10% hard stop, a quarter
   tranche at +120%, a 25% trailing stop armed at +70%, and deep
   into a profitable graduation the bot holds through completion
   instead of trailing out of the tail the ranking pays for.

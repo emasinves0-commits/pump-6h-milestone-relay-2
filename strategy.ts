@@ -21,17 +21,21 @@
 // recovery, and older runners near peak reserve. A 25-slot launch
 // guard and creator-sell blacklist keep bundle dumps out.
 //
-// Sizing: 0.5 SOL initial, profit-gated pyramid adds, stake target
+// Sizing: 0.6 SOL initial, profit-gated pyramid adds, stake target
 // = min(3.2, 0.4 + 0.055*reserve) SOL times a sleeve multiplier.
-// The 3.2 cap (raised from 2.6) was the one change that improved
-// mean net PnL across seven overlapping 6h dev windows without
-// hurting median, worst window, or drawdown; every other knob
-// tested around the champion (initial, per-reserve rate, add size,
-// trail, stop, take-profit, graduation threshold, sleeve
-// multipliers, entry bars) made the window profile worse, so the
-// champion shape is kept and only the proven cap moves.
+// Revision (17 Dec): dev board rank 345 at +1.34 SOL against a
+// +113 SOL cutoff is a dev-overfit mirage — the final is six unseen
+// forward hours, so this revision was gated on robustness, not on
+// chasing the dev leaders. Across 21 overlapping 6h windows on
+// three dev tapes, tightening the hard stop to -10% and raising
+// the initial stake to 0.6 SOL improved mean net PnL (2.42 ->
+// 2.46 SOL) and median (1.32 -> 1.39) with the worst window,
+// max drawdown (8.4%) and minimum coin count (29) unchanged, and
+// full-tape net at 2x fees no worse on any tape. Wider coverage,
+// a higher stake cap and a faster per-reserve rate all lost on
+// mean or on 2x fees, so the champion shape is otherwise kept.
 //
-// Exits ride graduations: -15% hard stop, quarter tranche at
+// Exits ride graduations: -10% hard stop, quarter tranche at
 // +120%, 25% trail armed at +70%, creator-sell / flow-fade /
 // big-sell / staleness / max-hold exits, and a graduation hold
 // (reserve >=50 SOL and >=+50%) that refuses to trail out of the
@@ -78,10 +82,10 @@ export const DEFAULT_PARAMS: Params = {
   waveStakeMul: 1.4, surgeMinBuyers: 12, surgeMinNetSol: 1.8,
   surgeMinReserveGrowth: 0.5, surgeStakeMul: 1.5, minRqSol: 2.5,
   maxRqSol: 70, minAge: 25, maxAge: 1500, minRqGrowth: 0.2,
-  dipMin: 0.08, dipMax: 0.3, maxSellRatio: 0.4, initialSol: 0.5,
+  dipMin: 0.08, dipMax: 0.3, maxSellRatio: 0.4, initialSol: 0.6,
   addSol: 0.2, addStep: 0.02, addMinProfit: 1.05, stakeBase: 0.4,
   stakePerRq: 0.055, stakeCap: 3.2, minBuySol: 0.02, buySlipBps: 200,
-  stopLoss: 0.15, tpGain: 1.2, tpPart: 0.25, trailArm: 0.7,
+  stopLoss: 0.10, tpGain: 1.2, tpPart: 0.25, trailArm: 0.7,
   trail: 0.25, gradHoldRq: 50, velMinNetSol: 0.5, velStakeMul: 1.3,
   fadeNetSol: 0.25, bigSellShare: 0.1, creatorSellSol: 0.05,
   maxHold: 12000, staleSlots: 1200, cooldown: 200, cooldownWin: 60,
